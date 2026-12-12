@@ -1,35 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 160" fill="none" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 224" class="night" role="img" aria-labelledby="landscape">
+<title id="landscape">Clouds over the Western Ghats · Pune, IN (UTC+05:30)</title>
+<defs>
   <style>
-    /* Waves */
-    .w1, .w2, .w3, .w4, .w5 { fill-opacity: 0.18; }
-    .w1 { animation: drift1 7s ease-in-out infinite; }
-    .w2 { animation: drift2 11s ease-in-out infinite; }
-    .w3 { animation: drift3 9s ease-in-out infinite; }
-    .w4 { animation: drift4 13s ease-in-out infinite; }
-    .w5 { animation: drift5 8s ease-in-out infinite; }
-    /* Aurora colors - dark mode */
-    .w1 { fill: #34d399; }
-    .w2 { fill: #22d3ee; }
-    .w3 { fill: #a78bfa; }
-    .w4 { fill: #34d399; fill-opacity: 0.12; }
-    .w5 { fill: #22d3ee; fill-opacity: 0.10; }
-    @media (prefers-color-scheme: light) {
-      .w1 { fill: #059669; }
-      .w2 { fill: #0891b2; }
-      .w3 { fill: #7c3aed; }
-      .w4 { fill: #059669; }
-      .w5 { fill: #0891b2; }
+    svg{--sky:#121c34;--horizon:#465c99;--far:#2c4171;--mid:#1b2b4c;--near:#121e35;--cloud:#212f4e;--rim:#38496e}
+    .morning{--sky:#9b9ecb;--horizon:#ffcc8f;--far:#906f83;--mid:#564966;--near:#332f47;--cloud:#ffcfab;--rim:#ffe1ba}
+    .day{--sky:#609bd6;--horizon:#cceaf9;--far:#6f98ac;--mid:#406d7c;--near:#244455;--cloud:#d9edfc;--rim:#f8feff}
+    .evening{--sky:#795f94;--horizon:#ffa069;--far:#945572;--mid:#56375c;--near:#302641;--cloud:#d58288;--rim:#ffab8a}
+    .night .sun,svg:not(.night) .moon,.day .lights{display:none}
+    .far{fill:var(--far)}.mid{fill:var(--mid)}.near{fill:var(--near)}
+    .meteor{opacity:0}
+    @media(prefers-reduced-motion:no-preference){
+      .high{animation:west 260s linear infinite}.low{animation:west 174s linear infinite}
+      .spark{animation:glimmer 5s ease-in-out infinite}.late{animation-delay:-2s}
+      .meteor{animation:streak 31s linear infinite}
+      @keyframes west{to{transform:translateX(-1000px)}}
+      @keyframes glimmer{50%{opacity:.24}}
+      @keyframes streak{0%,94%{opacity:0;transform:translate(0,0)}96%{opacity:.8}100%{opacity:0;transform:translate(-160px,50px)}}
     }
-    @keyframes drift1 { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(-60px, -8px); } }
-    @keyframes drift2 { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(55px, 6px); } }
-    @keyframes drift3 { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(-45px, -10px); } }
-    @keyframes drift4 { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(70px, 7px); } }
-    @keyframes drift5 { 0%,100% { transform: translate(0, 0); } 50% { transform: translate(-35px, -5px); } }
   </style>
-  <!-- Wave layers: paths extend from -80 to 880 so edges stay hidden during drift -->
-  <path class="w5" d="M-80,40 C-20,20 60,55 140,35 C220,15 300,55 380,30 C460,5 540,50 620,25 C700,5 780,45 880,20 L880,160 L-80,160 Z"/>
-  <path class="w4" d="M-80,55 C0,30 80,70 170,45 C260,20 340,65 430,40 C520,15 600,60 680,35 C760,15 840,50 880,30 L880,160 L-80,160 Z"/>
-  <path class="w1" d="M-80,70 C20,35 120,95 220,60 C320,25 420,85 520,50 C620,15 670,65 720,40 C780,20 840,55 880,35 L880,160 L-80,160 Z"/>
-  <path class="w2" d="M-80,85 C0,50 100,105 200,70 C300,35 400,100 500,65 C600,30 660,80 720,55 C780,35 840,70 880,50 L880,160 L-80,160 Z"/>
-  <path class="w3" d="M-80,100 C40,70 120,120 240,85 C340,50 440,110 560,75 C640,50 700,95 780,70 C830,55 860,80 880,65 L880,160 L-80,160 Z"/>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="var(--sky)" stop-opacity="0"/>
+    <stop offset=".27" stop-color="var(--sky)" stop-opacity=".75"/>
+    <stop offset=".61" stop-color="var(--horizon)"/>
+  </linearGradient>
+  <linearGradient id="fade" x2="0" y2="1">
+    <stop stop-color="#0d1117" stop-opacity="0"/><stop offset="1" stop-color="#0d1117"/>
+  </linearGradient>
+  <g id="cloud">
+    <path fill="var(--cloud)" d="M0 21h10v-3h9v-4h12v-2h5V8h7V5h8V2h17v3h7v4h6v5h9v-2h10v3h5v3h9v2h14v2h-25v2H88v-2H67v-2H49v2H30v2H15v-1H0z"/>
+    <path fill="var(--rim)" d="M24 14h7v-2h5V8h7V5h8V2h17v3h7v3h-9V6H51v2h-7v3h-6v3h-7v2h-7zM87 14h4v-2h9v3h5v2h-9v-2h-9z"/>
+  </g>
+  <g id="cirrus" opacity=".7"><use href="#cloud" transform="translate(270 45) scale(.56)"/><use href="#cloud" transform="translate(830 19) scale(.92)"/></g>
+  <g id="cumulus"><use href="#cloud" transform="translate(32 25) scale(1.18)"/><use href="#cloud" transform="translate(550 55) scale(.84)"/></g>
+  <g id="oak">
+    <path fill="#0a101a" d="M0 0h8L5-22l9-13h7l11-12-14 9h-6L6-30l3-17-4 6-3 16-10-9-6-13 2 11-16-9 17 14 11 11z"/>
+    <path fill="#0e1828" d="M-40-43h-4v-8h7v-4h8v-7h7v-3h10v-4h7v-5H9v4h9v6h11v5h6v6h8v10h-9v4h-9v-6h-9v4h-6v-5H4v4h-7v-6h-9v8h-10v-4h-7v4h-11z"/>
+    <path fill="#1e2b3f" d="M-38-53h9v-9h7v-3h11v-4h6v-5H8v4h6v4H2v3h-8v-2h-4v4h-9v3h-6v5h-7v3h-6zM14-60h10v-3h5v6h5v5h-9v-4H14zM-16-53h5v-3h10v4h-9v3h-6z"/>
+  </g>
+</defs>
+<rect width="1000" height="224" fill="url(#sky)"/>
+<g shape-rendering="crispEdges">
+  <g class="moon">
+    <path fill="#ffdfa6" transform="translate(738 24) scale(2)" d="M8 0h2v2h1v6h-1v2H8v1H2v-1H0V8h2v1h4V8h2V6h1V2H8z"/>
+    <g fill="#c8dcff">
+      <path class="spark" d="M39 12h2v2h-2zM193 59h2v2h-2zM415 26h2v2h-2zM522 71h2v2h-2zM795 56h2v2h-2zM985 16h2v2h-2z"/>
+      <path class="spark late" d="M214 21h2v2h-2zM349 70h2v2h-2zM477 40h2v2h-2zM651 20h2v2h-2zM901 53h2v2h-2zM690 72h2v2h-2z"/>
+      <path class="meteor" d="M522 8l55-16-55 18z"/>
+    </g>
+  </g>
+  <circle class="sun" cx="745" cy="62" r="20" fill="#fff2c5"/>
+  <!-- Each cloud layer repeats exactly one viewport apart. -->
+  <g class="high"><use href="#cirrus"/><use href="#cirrus" x="1000"/></g>
+  <g class="low"><use href="#cumulus"/><use href="#cumulus" x="1000"/></g>
+  <path class="far" d="M0 106H0v2H4v-2H12v-2H16v-2H20v2H24v-2H40v-2H44v-2H48v2H52v-2H60v-2H68v-2H76v2H80v-2H88v-2H100v-2H104v2H108v-2H116v-2H128v-2H140v-2H168v-2H172v2H184v-2H204v2H208v-2H212v2H216v-2H220v4H224v4H228v2H232v6H236v4H244v2H256v4H268v2H272v-2H276v2H288v2H292v2H304v-2H316v-2H328v-2H332v-2H344v-2H348v2H352v-2H384v2H388v2H392v2H396v4H400v2H408v2H416v2H436v2H440v-2H448v2H460v2H472v2H486v2H490v-2H498v-2H502v-2H518v-2H530v-2H542v-4H546v2H550v-2H554v-2H566v-2H578v-2H590v-2H596v-2H600v2H612v-2H624v-2H628v2H632v-2H652v-2H668v2H676v2H688v4H696v-2H700v4H720v2H724v2H736v2H748v-2H764v-2H772v-2H784v-2H788v-2H792v2H796v-2H804v-2H820v-2H832v-2H844v-2H848v-2H852v2H856v-2H864v-2H876v-2H880v2H884v-2H892v-2H896v2H900v-2H908v2H916v2H920v-2H936v2H940v2H944v-2H952v2H968v2H972v-2H976v2H992v2H1000V224H0Z"/>
+  <path class="mid" d="M0 109H0v-1H12v-2H24v-2H36v-2H52v-2H60v-2H64v2H68v-2H76v-2H80v2H84v-2H92v-2H112v-2H144v-2H148v2H152v-2H164v-2H172v2H176v-2H188v4H192v4H196v4H200v6H204v4H208v4H212v2H216v-2H224v2H236v2H244v2H248v-2H252v2H264v2H276v2H280v-2H284v2H292v2H312v2H316v-2H320v2H336v2H356v-2H380v-2H396v-2H400v2H404v-2H428v-2H436v2H448v2H460v2H464v-2H468v2H476v2H480v2H496v2H508v2H516v2H524v-2H540v-2H544v2H548v-2H552v-2H556v2H560v-2H568v-2H580v-2H592v-2H600v-2H604v2H608v-2H616v-2H624v-2H640v-2H660v2H664v-2H668v2H676v2H680v2H696v2H700v2H708v2H720v-2H724v2H728v-2H732v-2H736v2H740v-2H748v-2H764v-2H780v-2H796v-2H824v-2H836v2H840v-2H868v-2H872v2H888v-2H920v-2H960v-2H964v2H976v-2H996v2H1000V224H0Z"/>
+  <path class="near" d="M0 128H4v-2H20v-2H32v-2H40v-2H52v-2H68v-2H80v-2H88v2H92v2H104v2H112v2H120v2H128v2H136v2H148v2H156v2H164v2H172v2H176v2H188v2H192v2H196v-2H200v2H220v2H224v-2H228v2H248v2H256v-2H260v2H268v-2H272v2H284v2H288v-2H292v2H304v-2H312v2H316v2H320v-2H324v2H328v-2H332v2H336v-2H340v2H344v-2H348v2H356v-2H364v-2H368v2H372v-2H384v-2H396v2H400v-2H408v-2H424v2H452v2H456v-2H460v2H464v2H480v2H484v-2H488v2H504v2H512v-2H516v2H528v2H548v2H560v2H564v-2H568v2H580v-2H588v-2H600v-2H608v-2H612v-2H620v-2H628v-2H636v-2H640v-2H648v-2H660v2H664v-2H668v2H676v2H700v2H720v2H736v2H740v-2H744v2H752v-2H764v-2H768v2H772v-2H776v-2H788v-2H792v2H796v-4H800v2H808v-2H820v-2H832v-2H844v-2H856v-2H864v-2H868v2H876v-2H896v-2H900v2H904v-2H932v-2H944v-2H948v2H956v-2H968v-2H972v2H976v-2H1000V224H0Z"/>
+  <path class="lights " fill="#ffb660" d="M233 146h2v2h-3zM204 151h3v2h-3zM196 150h3v2h-3zM198 142h4v2h-3zM227 146h3v2h-3zM225 151h2v2h-3zM226 146h4v2h-3zM223 145h2v2h-3zM215 150h3v2h-3zM226 145h3v2h-3zM270 157h3v2h-3zM309 157h4v2h-3zM298 156h4v2h-3zM282 158h3v2h-3zM297 156h2v2h-3zM318 160h3v2h-3zM267 151h4v2h-3zM274 152h2v2h-3zM293 154h4v2h-3zM285 155h4v2h-3zM340 162h2v2h-3zM331 156h4v2h-3zM348 161h2v2h-3zM326 158h2v2h-3zM379 161h4v2h-3zM369 165h4v2h-3zM378 167h2v2h-3zM328 161h4v2h-3zM342 162h3v2h-3zM359 160h2v2h-3zM585 170h2v2h-3zM572 167h4v2h-3zM556 161h4v2h-3zM572 169h2v2h-3zM602 168h2v2h-3zM592 165h4v2h-3zM596 168h3v2h-3zM596 167h3v2h-3zM556 165h4v2h-3zM555 160h3v2h-3zM659 144h3v2h-3zM659 145h3v2h-3zM630 146h3v2h-3zM654 143h3v2h-3zM660 151h2v2h-3zM632 145h3v2h-3zM677 150h3v2h-3zM665 149h3v2h-3zM629 141h4v2h-3zM633 143h3v2h-3zM732 162h3v2h-3zM761 164h2v2h-3zM709 155h4v2h-3zM717 155h4v2h-3zM751 158h3v2h-3zM720 160h3v2h-3zM751 159h4v2h-3zM764 161h4v2h-3zM727 161h3v2h-3zM735 161h2v2h-3z"/>
+  <path class="lights spark late" fill="#ffdb8c" d="M237 153h4v2h-3zM229 147h2v2h-3zM247 154h3v2h-3zM225 150h3v2h-3zM211 146h3v2h-3zM213 150h3v2h-3zM214 152h4v2h-3zM224 152h3v2h-3zM231 146h3v2h-3zM194 146h3v2h-3zM282 152h4v2h-3zM276 156h4v2h-3zM318 156h2v2h-3zM287 151h2v2h-3zM274 157h4v2h-3zM303 159h2v2h-3zM305 160h3v2h-3zM276 151h4v2h-3zM293 159h2v2h-3zM314 154h3v2h-3zM369 160h4v2h-3zM380 166h4v2h-3zM331 156h3v2h-3zM354 158h4v2h-3zM326 156h4v2h-3zM339 161h3v2h-3zM383 168h2v2h-3zM354 163h3v2h-3zM348 160h3v2h-3zM371 159h2v2h-3zM579 166h3v2h-3zM578 169h3v2h-3zM570 163h2v2h-3zM560 167h3v2h-3zM585 167h2v2h-3zM566 161h3v2h-3zM550 159h2v2h-3zM570 167h4v2h-3zM578 169h3v2h-3zM598 171h2v2h-3zM654 145h3v2h-3zM631 149h4v2h-3zM665 144h4v2h-3zM639 146h3v2h-3zM671 145h2v2h-3zM637 143h3v2h-3zM661 149h3v2h-3zM672 151h2v2h-3zM650 143h4v2h-3zM677 146h4v2h-3zM751 160h3v2h-3zM727 159h2v2h-3zM751 160h4v2h-3zM710 159h2v2h-3zM752 157h4v2h-3zM724 155h2v2h-3zM725 155h4v2h-3zM765 158h3v2h-3zM758 157h3v2h-3zM725 157h4v2h-3z"/>
+  <path fill="#0f1827" d="M0 134H8v2H20v2H24v-2H32v2H44v2H48v2H52v-2H56v2H76v2H84v2H108v2H116v2H120v-2H124v2H136v2H148v2H156v2H168v2H176v2H192v2H196v-2H200v2H208v2H212v-2H216v2H220v2H236v2H244v2H268v2H272v-2H284v2H312v2H364v2H368v-2H372v2H392v-2H404v-2H408v-2H412v2H416v-2H428v-2H436v-2H440v2H444v-2H448v-2H460v-2H468v2H476v-2H484v2H492v2H504v2H520v2H524v-2H528v2H536v2H556v2H568v2H576v-2H580v2H596v2H604v-2H608v2H628v2H632v-2H636v2H648v2H652v-2H660v2H676v2H688v2H692v-2H700v2H704v-2H716v-2H724v-2H732v-2H740v-2H748v-2H756v-2H760v2H764v-2H768v-2H776v-2H788v-2H796v-2H804v-2H816v-2H828v-2H836v-2H844v-2H856v-2H864v-2H872v-2H888v2H892v-2H908v2H916v-2H920v2H932v2H940v-2H948v2H964v2H968v-2H972v2H1000V224H0Z"/>
+  <path fill="#090f18" d="M0 172H8v2H20v2H28v-2H32v2H40v2H52v2H68v2H84v2H92v2H96v-2H100v2H112v2H140v-2H160v-2H164v2H168v-2H188v-2H192v2H200v-2H212v2H236v2H240v-2H244v4H248v-2H252v2H276v2H292v2H300v-2H304v2H312v2H316v-2H320v2H336v2H340v-2H348v2H360v2H364v-2H372v2H380v2H384v-2H392v2H404v-2H408v2H412v-2H428v-2H436v2H444v-2H460v-2H464v2H468v-2H480v-2H488v2H492v-2H496v2H500v-2H516v-2H540v-2H544v2H548v-2H572v2H580v-2H584v2H608v2H648v2H656v-2H660v-2H668v-2H672v-2H684v-2H692v-2H700v-2H712v-2H720v-2H728v-2H732v-2H744v-2H752v-4H764v-2H776v-2H784v-2H792v-2H796v-2H808v-2H816v-2H824v-2H848v-2H852v2H856v-2H864v2H868v-2H884v-2H888v2H892v-2H900v2H904v-2H916v-2H924v-2H940v-2H948v-2H956v-2H964v-2H972v-2H980v-2H988v-2H996v-2H1000V224H0Z"/>
+  <use href="#oak" transform="translate(913 150)"/>
+  <use href="#oak" transform="translate(988 132) scale(.42)"/>
+  <use href="#oak" transform="translate(806 160) scale(.26)"/>
+  <use href="#oak" transform="translate(22 179) scale(.55)"/>
+  <use href="#oak" transform="translate(59 184) scale(.34)"/>
+  <g transform="translate(830 120)">
+    <path fill="#382825" d="M2 31V15L16 4H49V31Z"/>
+    <path fill="#1b1921" d="M25 15H50V31H25Z"/>
+    <path fill="#0e121b" d="M-3 16L14 1H36V-5H41V1H45L56 16H25L14 7L3 16Z"/>
+    <path fill="#684435" d="M-3 15L14 1H44V3H14L-3 18Z"/>
+    <path fill="#ffb358" d="M11 11h5v4h-5zM6 20h4v7H6zm25 0h5v6h-5zm7 0h5v6h-5z"/>
+    <path fill="#11111b" d="M14 20h6v11h-6z"/>
+  </g>
+</g>
+<rect y="164" width="1000" height="60" fill="url(#fade)"/>
+<text x="982" y="207" text-anchor="end" font-family="system-ui,sans-serif" font-size="17" fill="#a1abba" opacity=".84">Pune, IN (UTC+05:30)</text>
 </svg>
