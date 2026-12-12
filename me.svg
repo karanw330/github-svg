@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" role="img" aria-labelledby="intro">
-<title id="intro">hey, i'm karan. Backend, distributed systems and a reasonable interest in unreasonable engineering. I'm learning Kafka while building AWS Billing.</title>
+<title id="intro">hey, I’m karan. backend, distributed systems and a reasonable interest in unreasonable engineering. I’m learning Kafka while building AWS-Billing. AWS-Billing is in progress.</title>
 <defs>
   <linearGradient id="name"><stop stop-color="#99afff"/><stop offset=".47" stop-color="#7dceea"/><stop offset="1" stop-color="#8af0bd"/></linearGradient>
   <style>
     text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#f0f4fb}
-    .bio{fill:#a7afbd;font-size:24px}
+    .bio{fill:#a7afbd;font-size:19px}
     @media(prefers-color-scheme:light){text{fill:#212937}.bio{fill:#526077}#name stop:first-child{stop-color:#5361bd}#name stop:nth-child(2){stop-color:#237da2}#name stop:last-child{stop-color:#138260}}
     .sleep{transform:translate(38px,2px)}.second,.third{opacity:0}
     @media(prefers-reduced-motion:no-preference){
@@ -23,10 +23,9 @@
   </style>
   <path id="z" d="M0 0h4v2H3v1H2v1h2v1H0V3h1V2h1V1H0z"/>
 </defs>
-<text x="12" y="68" font-size="66" font-weight="800" letter-spacing="-2">hey, i’m <tspan fill="url(#name)">karan.</tspan></text>
-<text x="15" y="109" class="bio">backend, distributed systems and</text>
-<text x="15" y="141" class="bio">A reasonable interest in unreasonable engineering.</text>
-<text x="15" y="192" font-size="24">I’m learning Kafka while building AWS Billing.</text>
+<text x="12" y="68" font-size="66" font-weight="800" letter-spacing="-2">hey, I’m <tspan fill="url(#name)">karan.</tspan></text>
+<text x="15" y="112" class="bio" textLength="723" lengthAdjust="spacingAndGlyphs">backend, distributed systems and a reasonable interest in unreasonable engineering.</text>
+<text x="15" y="171" font-size="24">I’m learning Kafka while building AWS-Billing.</text>
 <!-- Pixel workstation, in a 62 x 56 grid -->
 <g transform="translate(766 14) scale(3.55)" shape-rendering="crispEdges">
   <path fill="#8d7968" d="M10 46h34v5H10zM35 19h9v1h3v2h2v21h-2v2h-3v1h-9z"/>
@@ -72,9 +71,10 @@
   <path fill="#8097e8" d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23H0Z"/>
   <path fill="#a0b6ff" d="M0 8H34V23Q34 26 31 26H3Q0 26 0 23Z"/>
   <text x="47" y="23" font-weight="700" font-size="29">showcase/</text>
+  <text x="962" y="23" class="bio" text-anchor="end">* in progress</text>
   <path class="tree" d="M17 34V101H55M17 60H55"/>
   <g font-size="23">
-    <text class="project" x="72" y="68">AWS-Billing</text>
+    <text class="project" x="72" y="68">AWS-Billing*</text>
     <text x="307" y="68">Metering usage and turning events into invoices.</text>
     <text class="project" x="72" y="109">CrypSim</text>
     <text x="307" y="109">A crypto exchange with pretend money.</text>
